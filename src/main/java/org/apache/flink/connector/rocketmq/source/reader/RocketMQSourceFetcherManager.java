@@ -18,6 +18,7 @@
 package org.apache.flink.connector.rocketmq.source.reader;
 
 import org.apache.flink.annotation.Internal;
+import org.apache.flink.configuration.Configuration;
 import org.apache.flink.connector.base.source.reader.RecordsWithSplitIds;
 import org.apache.flink.connector.base.source.reader.SourceReaderBase;
 import org.apache.flink.connector.base.source.reader.fetcher.SingleThreadFetcherManager;
@@ -55,9 +56,9 @@ public class RocketMQSourceFetcherManager
     public RocketMQSourceFetcherManager(
             FutureCompletingBlockingQueue<RecordsWithSplitIds<MessageView>> elementsQueue,
             Supplier<SplitReader<MessageView, RocketMQSourceSplit>> splitReaderSupplier,
+            Configuration configuration,
             Consumer<Collection<String>> splitFinishedHook) {
-
-        super(elementsQueue, splitReaderSupplier, splitFinishedHook);
+        super(elementsQueue, splitReaderSupplier, configuration, splitFinishedHook);
     }
 
     public void commitOffsets(Map<MessageQueue, Long> offsetsToCommit) {

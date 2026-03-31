@@ -19,7 +19,6 @@ import org.apache.flink.configuration.Configuration;
 import org.apache.flink.connector.rocketmq.legacy.RocketMQSink;
 import org.apache.flink.streaming.api.functions.sink.RichSinkFunction;
 import org.apache.flink.table.data.RowData;
-
 import org.apache.rocketmq.common.message.Message;
 
 /** RocketMQRowDataSink helps for writing the converted row data of table to RocketMQ messages. */

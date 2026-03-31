@@ -87,7 +87,6 @@ public class InnerProducerImpl implements InnerProducer {
                         ManagementFactory.getRuntimeMXBean().getName(),
                         groupId,
                         UUID.randomUUID().toString()));
-
         int corePoolSize = configuration.getInteger(RocketMQSinkOptions.EXECUTOR_NUM);
         producer.setExecutorService(
                 new ThreadPoolExecutor(
@@ -109,7 +108,7 @@ public class InnerProducerImpl implements InnerProducer {
                     public LocalTransactionState executeLocalTransaction(Message msg, Object arg) {
                         // no need execute local transaction here
                         // We will directly call the commit or rollback operation
-                        return LocalTransactionState.UNKNOW;
+                        return  LocalTransactionState.COMMIT_MESSAGE;
                     }
 
                     @Override
@@ -203,7 +202,7 @@ public class InnerProducerImpl implements InnerProducer {
                         MessageAccessor.putProperty(
                                 message, MessageConst.PROPERTY_PRODUCER_GROUP, this.groupId);
 
-                        SendResult sendResult = producer.send(message);
+                        SendResult sendResult = producer.sendMessageInTransaction(message, "");
                         if (SendStatus.SEND_OK.equals(sendResult.getSendStatus())) {
                             LOG.info(
                                     "Send transaction message successfully, topic={}, transId={}",

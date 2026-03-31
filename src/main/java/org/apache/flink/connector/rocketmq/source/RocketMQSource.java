@@ -132,10 +132,9 @@ public class RocketMQSource<OUT>
                         deserializationSchema,
                         rocketMQSourceReaderMetrics);
         Supplier<SplitReader<MessageView, RocketMQSourceSplit>> splitReaderSupplier = () -> reader;
-
         RocketMQSourceFetcherManager rocketmqSourceFetcherManager =
                 new RocketMQSourceFetcherManager(
-                        elementsQueue, splitReaderSupplier, (ignore) -> {});
+                        elementsQueue, splitReaderSupplier, configuration, (ignore) -> {});
 
         RocketMQRecordEmitter<OUT> recordEmitter =
                 new RocketMQRecordEmitter<>(deserializationSchema);
